@@ -139,7 +139,7 @@ st.info(f"Transformer rated current: **{I_rated:.2f} A**")
 
 if system_type == "1ph":
     Vs = st.number_input("แรงดันเฟส (V)", value=230.0)
-    I = st.number_input("กระแสโหลด (A)", value=50.0)
+    I = st.number_input("กระแสโหลด (A)", value=0.0)
     pf = st.number_input("Power Factor", value=0.85)
 
     if st.button("คำนวณ"):
@@ -172,13 +172,13 @@ else:
     Vb = st.number_input("แรงดันเฟส B (V)", value=230.0)
     Vc = st.number_input("แรงดันเฟส C (V)", value=230.0)
 
-    Ia = st.number_input("กระแสเฟส A (A)", value=80.0)
-    Ib = st.number_input("กระแสเฟส B (A)", value=75.0)
-    Ic = st.number_input("กระแสเฟส C (A)", value=70.0)
+    Ia = st.number_input("กระแสเฟส A (A)", value=0.0)
+    Ib = st.number_input("กระแสเฟส B (A)", value=0.0)
+    Ic = st.number_input("กระแสเฟส C (A)", value=0.0)
 
     pfA = st.number_input("PF เฟส A", value=0.85)
-    pfB = st.number_input("PF เฟส B", value=0.90)
-    pfC = st.number_input("PF เฟส C", value=0.88)
+    pfB = st.number_input("PF เฟส B", value=0.85)
+    pfC = st.number_input("PF เฟส C", value=0.85)
 
     if st.button("คำนวณ"):
         Va_c = cmath.rect(Va, math.radians(0))
