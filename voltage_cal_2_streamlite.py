@@ -51,12 +51,10 @@ def distributed_line_voltage_drop(
     cosh_gL = cmath.cosh(gamma * length_km)
     sinh_gL = cmath.sinh(gamma * length_km)
 
-    V_source_c = complex(V_source, 0) if not isinstance(V_source, complex) else V_source
+    V_load_c = V_source * cosh_gL - I_load * Zc * sinh_gL
+    I_source_c = I_load * cosh_gL - (V_source / Zc) * sinh_gL
 
-    V_load_c = V_source_c * cosh_gL - I_load * Zc * sinh_gL
-    I_source_c = I_load * cosh_gL - (V_source_c / Zc) * sinh_gL
-
-    V_source_mag = abs(V_source_c)
+    V_source_mag = abs(V_source)
     V_load_mag = abs(V_load_c)
 
     V_drop = V_source_mag - V_load_mag
@@ -78,7 +76,7 @@ def calc_transformer_current(system_type, kVA, Vsec):
     elif system_type == "3ph":
         return (kVA * 1000) / (math.sqrt(3) * Vsec)
     else:
-        raise ValueError("Invalid system type")
+        raise ValueError("ระบบไฟฟ้าไม่ถูกต้อง")
 
 
 def check_overload(I_rated, currents_dict):
@@ -147,7 +145,7 @@ if system_type == "1ph":
         I_load_c = current_phasor(I, pf, base_angle_deg=0, lagging=True)
 
         res = distributed_line_voltage_drop(
-            V_source=Vs,
+            V_source=complex(Vs, 0),
             I_load=I_load_c,
             length_km=length_km,
             R_per_km=R_per_km,
@@ -182,13 +180,17 @@ else:
     pfC = st.number_input("PF เฟส C", value=0.88)
 
     if st.button("คำนวณ"):
+        Va_c = cmath.rect(Va, math.radians(0))
+        Vb_c = cmath.rect(Vb, math.radians(-120))
+        Vc_c = cmath.rect(Vc, math.radians(120))
+
         Ia_c = current_phasor(Ia, pfA, base_angle_deg=0)
         Ib_c = current_phasor(Ib, pfB, base_angle_deg=-120)
         Ic_c = current_phasor(Ic, pfC, base_angle_deg=120)
 
-        resA = distributed_line_voltage_drop(Va, Ia_c, length_km, R_per_km, X_per_km, C_per_km)
-        resB = distributed_line_voltage_drop(Vb, Ib_c, length_km, R_per_km, X_per_km, C_per_km)
-        resC = distributed_line_voltage_drop(Vc, Ic_c, length_km, R_per_km, X_per_km, C_per_km)
+        resA = distributed_line_voltage_drop(Va_c, Ia_c, length_km, R_per_km, X_per_km, C_per_km)
+        resB = distributed_line_voltage_drop(Vb_c, Ib_c, length_km, R_per_km, X_per_km, C_per_km)
+        resC = distributed_line_voltage_drop(Vc_c, Ic_c, length_km, R_per_km, X_per_km, C_per_km)
 
         VA_load = abs(resA["V_load"])
         VB_load = abs(resB["V_load"])
