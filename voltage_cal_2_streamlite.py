@@ -113,7 +113,8 @@ def calc_voltage_unbalance_from_magnitudes(Va, Vb, Vc):
 
 # ---------------- Streamlit UI ----------------
 
-st.title("Voltage Drop Calculator (Distributed Line Model) by ผปร.กวว.ฉ.2 version beta 1.0.0")
+st.title("Voltage Drop Calculator (Distributed Line Model)")
+st.caption("by ผปร.กวว.ฉ.2 version beta 1.0.0")
 
 system_type = st.selectbox("ระบบไฟฟ้า", ["1ph", "3ph"])
 
